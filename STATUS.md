@@ -33,9 +33,9 @@
 ## 2. Next session
 
 1. **D27 (Mon 7 Dec), Claude:** [DECISION] name, look, domain; one visual pass; fix odd work titles ("Letters to Lucilius (124)", "14 originally-English works"); add name and contact to About if decided.
-3. **Launch day:** in Vercel set `SITE_GATE` to `off`, then Redeploy (variable changes need a redeploy).
-4. **Spend guards:** per-visitor limits, site-wide daily ceilings (500 Explains, 2,000 searches), Turnstile from Day 26; one Anthropic key with auto-reload off and **$5 prepaid as the ceiling** (decided 16 Nov). Every paid call is logged without text: the live site in Supabase `api_spend`, scripts in `evals/results/api-spend.jsonl`; `backend/spend.py [date]` reports both.
-5. **Every push publishes** (the repo is public, and pushing `main` deploys the site): push at every session end after the guard and gitleaks pass. Pushed every session end (17 Nov: through the D25 close).
+2. **Launch day:** in Vercel set `SITE_GATE` to `off`, then Redeploy (variable changes need a redeploy).
+3. **Spend guards:** per-visitor limits, site-wide daily ceilings (500 Explains, 2,000 searches), Turnstile from Day 26; one Anthropic key with auto-reload off and **$5 prepaid as the ceiling** (decided 16 Nov). Every paid call is logged without text: the live site in Supabase `api_spend`, scripts in `evals/results/api-spend.jsonl`; `backend/spend.py [date]` reports both.
+4. **Every push publishes** (the repo is public, and pushing `main` deploys the site): push at every session end after the guard and gitleaks pass. Pushed every session end (5 Dec: through the D26 close).
 
 ## 3. Open decisions
 
