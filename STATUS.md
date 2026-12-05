@@ -42,6 +42,7 @@
 
 | Day | Decision | Where |
 | --- | --- | --- |
+| — | None open | — |
 
 Decided 5 Dec: keep WhoLLsoMe, Quiet library look, stay on vercel.app, About with name + LinkedIn. Decided 17 Nov: crisis check v2 (only obvious crises; replaces the variance question). Decided 16 Nov (`docs/Decisions.md`): deploy to Vercel from Day 22 behind a holding page; one Anthropic key (auto-reload off, $5 ceiling); Explain gate at 90 words (Phase 2 closed); helplines India, US, UK + international directory; reports to a Supabase table (passage id, reason, timestamp; rate-limited); Save on the device only; push at every session end; launch Mon 30 Nov (re-dated 5 Dec to Mon 14 Dec).
 
