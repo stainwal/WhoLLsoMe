@@ -28,12 +28,12 @@
   - Session 15 (17 Nov, `logs/D23.md`): Days 23–24 screens (home, passage view with plain version first, Next / Back, Explain, Save and Saved on the device, helpline placeholder), loading and error states; live spend log in Supabase (`backend/spend.py`); crisis check run 3 times (6–7 of 112, 3 statements flip); Next.js patched to 16.4.6. API spend $0.036.
   - Session 16 (17 Nov, `logs/D25.md`): crisis check v2 (Shailesh: only obvious crises; ordinary 0 of 112 shown helplines, crisis caught 8 of 13); helplines for India, US, UK verified on official sites; Need help now? on every page; consent note; Report this response (Supabase `reports`). API spend $0.010.
   - Session 17 (5 Dec, `logs/D26.md`): plan re-dated (launch Mon 14 Dec); Turnstile on search, Explain and report, **live and working** (keys in Vercel; no pass or a fake one gets 403; Shailesh's real search, Explain and report pass in Brave); `/privacy`, `/about`, footer. API spend $0.027.
-  - Session 18 (5 Dec, `logs/D27.md`): kept WhoLLsoMe, Quiet library look, stays on vercel.app, About gets name + LinkedIn (URL pending); credits now title · author · translator (`app/lib/credits.ts`); About counts corrected (36 works, about 5,400 passages). API spend $0.
+  - Session 18 (5 Dec, `logs/D27.md`): kept WhoLLsoMe, Quiet library look, stays on vercel.app, About shows Shailesh Tainwala + LinkedIn; credits now title · author · translator (`app/lib/credits.ts`); About counts corrected (36 works, about 5,400 passages). API spend $0.
 - **Phase 3 in progress:** Days 22–27 done; next D28 (Evals page).
 
 ## 2. Next session
 
-1. **D28 (Tue 8 Dec), Claude:** Evals page; crisis shown as 8 of 13 with the reason. **Shailesh:** send the LinkedIn URL and how to show your name for About.
+1. **D28 (Tue 8 Dec), Claude:** Evals page; crisis shown as 8 of 13 with the reason.
 2. **Launch day:** in Vercel set `SITE_GATE` to `off`, then Redeploy (variable changes need a redeploy).
 3. **Spend guards:** per-visitor limits, site-wide daily ceilings (500 Explains, 2,000 searches), Turnstile from Day 26; one Anthropic key with auto-reload off and **$5 prepaid as the ceiling** (decided 16 Nov). Every paid call is logged without text: the live site in Supabase `api_spend`, scripts in `evals/results/api-spend.jsonl`; `backend/spend.py [date]` reports both.
 4. **Every push publishes** (the repo is public, and pushing `main` deploys the site): push at every session end after the guard and gitleaks pass. Pushed every session end (5 Dec: through the D27 close).
