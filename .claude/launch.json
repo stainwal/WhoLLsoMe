@@ -4,14 +4,50 @@
     {
       "name": "app-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "app", "run", "dev", "--", "--port", "3017"],
+      "runtimeArgs": [
+        "--prefix",
+        "app",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3017"
+      ],
       "port": 3017
     },
     {
       "name": "app-dev-open",
       "runtimeExecutable": "env",
-      "runtimeArgs": ["SITE_GATE=off", "npm", "--prefix", "app", "run", "dev", "--", "--port", "3018"],
+      "runtimeArgs": [
+        "SITE_GATE=off",
+        "npm",
+        "--prefix",
+        "app",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3018"
+      ],
       "port": 3018
+    },
+    {
+      "name": "app-dev-turnstile-test",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "SITE_GATE=off",
+        "NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA",
+        "TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA",
+        "npm",
+        "--prefix",
+        "app",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3019"
+      ],
+      "port": 3019
     }
   ]
 }

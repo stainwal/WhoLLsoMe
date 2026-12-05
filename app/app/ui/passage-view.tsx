@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from "react";
 import { REPORT_REASONS } from "@/lib/report-reasons";
+import { getTurnstileToken } from "@/lib/turnstile-client";
 import { isSaved, remove, save, type ShownPassage } from "@/lib/saved";
 
 export type ExplainState =
@@ -107,7 +108,7 @@ export function ReportBlock({ pid, explained, searched = true }: { pid: string; 
       const res = await fetch("/api/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pid, reason }),
+        body: JSON.stringify({ pid, reason, turnstileToken: await getTurnstileToken() }),
       });
       if (res.ok) {
         setState("sent");

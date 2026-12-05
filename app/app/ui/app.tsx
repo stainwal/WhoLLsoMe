@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ShownPassage } from "@/lib/saved";
+import { getTurnstileToken } from "@/lib/turnstile-client";
 import { ConsentNote } from "./consent";
 import { SiteHeader } from "./header";
 import { HelpContent } from "./help";
@@ -44,6 +45,7 @@ function errorMessage(r: ApiResult, what: "search" | "explain" | "surprise"): st
     return `You've used this a lot in the last hour. Please try again in about ${mins} minute${mins === 1 ? "" : "s"}.`;
   }
   if (e === "busy_today") return "The site has reached its limit for today. Please come back tomorrow.";
+  if (e === "bot_check_failed") return "The site couldn't confirm you're a person. Please reload the page and try again.";
   if (e === "busy") return "The service is busy right now. Please try again in a minute.";
   if (e === "bad_request") return `Please write something about what's on your mind (up to ${MAX_CHARS.toLocaleString()} characters).`;
   if (e === "unknown_passage") return "This passage can't be explained.";
@@ -93,7 +95,8 @@ export default function App() {
     setError("");
     setView({ kind: "searching", slow: false });
     const slow = setTimeout(() => setView((v) => (v.kind === "searching" ? { kind: "searching", slow: true } : v)), SLOW_SEARCH_MS);
-    const r = await call("/api/search", { method: "POST", body: JSON.stringify({ statement: text }) });
+    const turnstileToken = await getTurnstileToken();
+    const r = await call("/api/search", { method: "POST", body: JSON.stringify({ statement: text, turnstileToken }) });
     clearTimeout(slow);
     if (r.status === 401) return window.location.reload(); // access cookie gone: back to the holding page
     if (!r.ok) {
@@ -138,7 +141,8 @@ export default function App() {
       () => setExplains((m) => (m[pid]?.kind === "loading" ? { ...m, [pid]: { kind: "loading", slow: true } } : m)),
       SLOW_EXPLAIN_MS,
     );
-    const r = await call("/api/explain", { method: "POST", body: JSON.stringify({ statement: searched.current, pid }) });
+    const turnstileToken = await getTurnstileToken();
+    const r = await call("/api/explain", { method: "POST", body: JSON.stringify({ statement: searched.current, pid, turnstileToken }) });
     clearTimeout(slow);
     if (r.status === 401) return window.location.reload();
     if (r.ok && r.data.crisis === "crisis") {
