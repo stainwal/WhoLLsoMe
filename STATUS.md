@@ -1,6 +1,6 @@
 # Status
 
-*Updated at the end of every session. Last update: Sat 5 Dec 2026 (session 17: Day 26 done; Turnstile built (off until keys are in Vercel); Privacy and About pages; plan re-dated, launch Mon 14 Dec).*
+*Updated at the end of every session. Last update: Sat 5 Dec 2026 (session 17: Day 26 done; Turnstile live; Privacy and About pages; plan re-dated, launch Mon 14 Dec).*
 
 ## 1. Where we are
 
@@ -27,13 +27,12 @@
   - Session 14 (16–17 Nov, `logs/D22.md`): Phase 2 closed; launch re-dated to Mon 30 Nov. Day 22: API routes (search, explain, surprise, access), rate limits in Supabase with site-wide daily ceilings, low-privilege database role, holding page with access code; deployed to Vercel (iad1). Deployed checks all pass; warm search 1.5 s server, Explain 2.0–2.7 s wall.
   - Session 15 (17 Nov, `logs/D23.md`): Days 23–24 screens (home, passage view with plain version first, Next / Back, Explain, Save and Saved on the device, helpline placeholder), loading and error states; live spend log in Supabase (`backend/spend.py`); crisis check run 3 times (6–7 of 112, 3 statements flip); Next.js patched to 16.4.6. API spend $0.036.
   - Session 16 (17 Nov, `logs/D25.md`): crisis check v2 (Shailesh: only obvious crises; ordinary 0 of 112 shown helplines, crisis caught 8 of 13); helplines for India, US, UK verified on official sites; Need help now? on every page; consent note; Report this response (Supabase `reports`). API spend $0.010.
-  - Session 17 (5 Dec, `logs/D26.md`): plan re-dated (launch Mon 14 Dec); Turnstile in the browser on search, Explain and report, and checked on `/api/report` (tested with Cloudflare test keys; off live until keys are set); `/privacy`, `/about`, footer. API spend $0.027.
+  - Session 17 (5 Dec, `logs/D26.md`): plan re-dated (launch Mon 14 Dec); Turnstile on search, Explain and report, **live and working** (keys in Vercel; no pass or a fake one gets 403; Shailesh's real search, Explain and report pass in Brave); `/privacy`, `/about`, footer. API spend $0.027.
 - **Phase 3 in progress:** Days 22–26 done; next D27 (name, look, domain).
 
 ## 2. Next session
 
-1. **Shailesh, before D27:** a free Cloudflare account and a Turnstile widget for `whollsome.vercel.app`; add **both** `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in Vercel, then Redeploy (secret alone = every request 403). Claude then verifies live, including a fresh token per request.
-2. **D27 (Mon 7 Dec), Claude:** [DECISION] name, look, domain; one visual pass; fix odd work titles ("Letters to Lucilius (124)", "14 originally-English works"); add name and contact to About if decided.
+1. **D27 (Mon 7 Dec), Claude:** [DECISION] name, look, domain; one visual pass; fix odd work titles ("Letters to Lucilius (124)", "14 originally-English works"); add name and contact to About if decided.
 3. **Launch day:** in Vercel set `SITE_GATE` to `off`, then Redeploy (variable changes need a redeploy).
 4. **Spend guards:** per-visitor limits, site-wide daily ceilings (500 Explains, 2,000 searches), Turnstile from Day 26; one Anthropic key with auto-reload off and **$5 prepaid as the ceiling** (decided 16 Nov). Every paid call is logged without text: the live site in Supabase `api_spend`, scripts in `evals/results/api-spend.jsonl`; `backend/spend.py [date]` reports both.
 5. **Every push publishes** (the repo is public, and pushing `main` deploys the site): push at every session end after the guard and gitleaks pass. Pushed every session end (17 Nov: through the D25 close).
