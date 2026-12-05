@@ -1,31 +1,36 @@
 /* Clean, neutral styling for Days 23-24. The visual pass is Day 27: change tokens here, not in components. */
 
+/* "Quiet library" (Shailesh, Day 27): warm paper, ink-blue accent, serif for the passages. */
 :root {
-  --bg: #ffffff;
-  --surface: #f6f6f4;
-  --text: #1c1c1c;
-  --muted: #555555;      /* 7.4:1 on --bg */
-  --border: #d4d4d0;
-  --accent: #1f4f8a;     /* 8.2:1 on --bg */
+  --bg: #faf7f2;
+  --surface: #fffdf9;
+  --text: #23201c;
+  --muted: #5e574e;      /* 6.9:1 on --bg */
+  --border: #e3dbcf;
+  --field: #b9ae9f;      /* input outlines: 3:1 against --bg for non-text contrast */
+  --accent: #2c4a6e;     /* 8.9:1 on --bg */
   --accent-text: #ffffff;
   --danger: #9b1c1c;
-  --focus: #1f4f8a;
-  --serif: Georgia, "Times New Roman", serif;
+  --focus: #2c4a6e;
+  --shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 20px rgba(60, 40, 20, 0.06);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161616;
-    --surface: #212121;
-    --text: #ececec;
-    --muted: #b0b0b0;    /* 8.6:1 on --bg */
-    --border: #3a3a3a;
-    --accent: #8fb8ee;   /* 9.0:1 on --bg */
-    --accent-text: #0e0e0e;
+    --bg: #1a1714;
+    --surface: #24201b;
+    --text: #efe8dc;
+    --muted: #b9ae9f;    /* 8.3:1 on --bg */
+    --border: #3a332b;
+    --field: #6e6458;
+    --accent: #a3c0e4;   /* 9.6:1 on --bg */
+    --accent-text: #14110e;
     --danger: #f19a9a;
-    --focus: #8fb8ee;
+    --focus: #a3c0e4;
+    --shadow: none;
   }
 }
 
@@ -57,13 +62,14 @@ body {
 
 .brand {
   font-family: var(--serif);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
+  letter-spacing: 0.01em;
   color: var(--text);
   text-decoration: none;
 }
 
 h1, h2 { font-family: var(--serif); font-weight: normal; line-height: 1.25; }
-h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+h1 { font-size: 1.85rem; margin: 0.5rem 0 0.6rem; letter-spacing: -0.005em; }
 h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
 
 .lede { color: var(--muted); margin: 0 0 1.5rem; }
@@ -83,9 +89,9 @@ textarea {
   padding: 0.75rem;
   font: inherit;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--muted);
-  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--field);
+  border-radius: 10px;
   resize: vertical;
 }
 
@@ -98,9 +104,9 @@ button, .button {
   padding: 0.6rem 1.1rem;
   font: inherit;
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: 999px;
   border: 1px solid var(--accent);
-  background: var(--bg);
+  background: transparent;
   color: var(--accent);
   cursor: pointer;
   text-decoration: none;
@@ -121,8 +127,9 @@ button.link {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.25rem 1rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.1rem;
 }
 
 .passage-grid { display: grid; gap: 1.25rem; }
@@ -141,8 +148,9 @@ button.link {
 }
 
 .plain { font-size: 1.15rem; margin: 0; }
-.original { font-family: var(--serif); font-size: 1.1rem; margin: 0; white-space: pre-line; }
+.original { font-family: var(--serif); font-size: 1.2rem; line-height: 1.65; margin: 0; white-space: pre-line; }
 .credit { color: var(--muted); font-size: 0.92rem; margin: 1rem 0 0; }
+.credit cite { font-style: italic; color: var(--text); }
 
 .nav {
   display: flex;
@@ -245,3 +253,4 @@ legend { font-weight: 600; padding: 0 0.25rem; }
 }
 .footer nav { display: flex; gap: 1.25rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 .footer a { display: inline-block; min-height: 44px; line-height: 44px; }
+.location { color: var(--muted); font-size: 0.9rem; margin: -0.15rem 0 0.6rem; }

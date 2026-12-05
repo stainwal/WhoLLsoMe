@@ -24,7 +24,8 @@ export function PassageBody({ p, headingId }: { p: ShownPassage; headingId?: str
         <p className="hint">Written with AI and checked; the original is the source.</p>
       </section>
       <section className="card" aria-labelledby={headingId ? `${headingId}-orig` : undefined}>
-        <p className="label" id={headingId ? `${headingId}-orig` : undefined}>The original · {p.location}</p>
+        <p className="label" id={headingId ? `${headingId}-orig` : undefined}>The original</p>
+        <p className="location">{p.location}</p>
         <blockquote className="original" style={{ margin: 0 }}>{p.text}</blockquote>
         <p className="credit">
           <cite>{p.work}</cite> · {p.translator}

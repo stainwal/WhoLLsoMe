@@ -27,7 +27,7 @@ export default function AboutPage() {
         <ol>
           <li>You describe a mood or situation, or press <em>Surprise me</em>.</li>
           <li>
-            The site searches a library of thousands of passages from 30 public-domain and openly licensed sources, from the
+            The site searches a library of about 5,400 passages from 36 public-domain and openly licensed works, from the
             Dhammapada and the Tao Te Ching to Seneca and Marcus Aurelius, for ones whose meaning is close to
             yours.
           </li>

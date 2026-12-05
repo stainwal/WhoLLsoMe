@@ -1,10 +1,12 @@
 // Passage lookup from the public_passages view (restricted and switched-off sources excluded;
 // backend/schema.sql, backend/test_public_view.py), through the app's own database login (lib/db.ts).
 
+import { creditFor } from "./credits";
 import { db } from "./db";
 
 export type Passage = {
   pid: string;
+  source_id: string;
   display: string;        // location label, e.g. "Tao Te Ching 8"
   display_text: string;   // verbatim passage
   plain: string;          // stored plain-language version ("In plain words")
@@ -15,7 +17,7 @@ export type Passage = {
 };
 
 const PID = /^[a-z0-9][a-z0-9-]{2,80}$/;
-const COLUMNS = ["pid", "display", "display_text", "plain", "work", "translator", "tradition", "hide_in_distress"];
+const COLUMNS = ["pid", "source_id", "display", "display_text", "plain", "work", "translator", "tradition", "hide_in_distress"];
 
 export async function getPassage(pid: string): Promise<Passage | null> {
   if (!PID.test(pid)) return null;
@@ -39,13 +41,14 @@ export async function surprisePassage(): Promise<Passage | null> {
 
 /** What the browser receives: the display fields only. */
 export function publicView(p: Passage) {
+  const credit = creditFor(p.source_id, p.work, p.translator); // reader-facing title and credit line
   return {
     pid: p.pid,
     plain: p.plain,
     text: p.display_text,
     location: p.display,
-    work: p.work,
-    translator: p.translator,
+    work: credit.work,
+    translator: credit.by,
     tradition: p.tradition,
   };
 }
