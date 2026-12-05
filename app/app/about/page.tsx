@@ -1,4 +1,4 @@
-// About page (Plan Day 26). Name and contact details wait for the Day 27 decision.
+// About page (Plan Day 26); name and LinkedIn added Day 27 (Decisions, 5 Dec).
 
 import Link from "next/link";
 import { SiteHeader } from "../ui/header";
@@ -50,9 +50,13 @@ export default function AboutPage() {
 
         <h2>Who made it</h2>
         <p>
-          A personal project, built to show how a careful, honest AI product can be designed, tested and
-          measured. The code is on{" "}
+          Built by Shailesh Tainwala as a personal project, to show how a careful, honest AI product can be
+          designed, tested and measured. The code is on{" "}
           <a href="https://github.com/stainwal/WhoLLsoMe">GitHub</a>.
+        </p>
+        {/* Single contact link; repoint to the personal website once it exists (Decisions, 5 Dec). */}
+        <p>
+          <a href="https://www.linkedin.com/in/shaileshtainwala/" rel="me">Shailesh Tainwala on LinkedIn</a>
         </p>
         <p>
           See <Link href="/privacy">Privacy</Link> for what happens to what you type.
