@@ -146,7 +146,7 @@ Exit: every passage extracted, tagged and harm-reviewed per `docs/Corpus-Policy.
 - [x] **D22 (Tue 17 Nov):** API routes in Next.js: crisis check → retrieval → ranked list of up to 10 (plain version + passage); Explain on request; Surprise me; rate limit; spend caps.
 - [x] **D23–24 (Wed 18–Thu 19 Nov):** Next.js web app: input → first passage (plain version first, original beside it) → Next / Back through up to 10 → Explain → Save. Surprise me on the home screen.
 - [x] **D25 (Fri 20 Nov):** Consent notice, crisis screen, "Need help now?", "Report this response".
-- [ ] **D26 (Sat 5 Dec):** Turnstile bot check (free Cloudflare account); Privacy and About pages.
+- [x] **D26 (Sat 5 Dec):** Turnstile bot check (free Cloudflare account); Privacy and About pages.
 - [ ] **D27 (Mon 7 Dec):** [DECISION] Name, look, domain. One visual pass.
 - [ ] **D28 (Tue 8 Dec):** Evals page with real results.
 - [ ] **D29 (Wed 9 Dec):** Friends test, optional: 5–10 people if they're quick to find; otherwise you use it yourself for a few days.
